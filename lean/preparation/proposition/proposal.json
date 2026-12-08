@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "All lengths are nonnegative integers, with $p_1\\leq q_1$ and $1\\leq p_2\\leq q_2$.",
+      "id": "two-block-domain",
+      "lean_fragment": "p₁ ≤ q₁ → 1 ≤ p₂ → p₂ ≤ q₂ →\n      (∀ i, 0 < a₁ i) → (∀ j, 0 < b₁ j) →\n      (∀ i, 0 < a₂ i) → (∀ j, 0 < b₂ j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Impose the chain from equation (13) on each block separately.",
+      "id": "condition-thirteen",
+      "lean_fragment": "∀ j : ℕ, j < p →\n    esymm b (q - j) / esymm a (p - j) ≤\n      esymm b (q - j - 1) / esymm a (p - j - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{\\prod_{i=1}^{p_2}\\Gamma(a_{2,i}+t+n)}{\\prod_{j=1}^{q_2}\\Gamma(b_{2,j}+t+n)}",
+      "id": "series-coefficient",
+      "lean_fragment": "pochRatio a₁ b₁ n * coeff a₂ b₂ (μ + n) / (n.factorial : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\delta_m=\\sum_{k=0}^m",
+      "id": "turanian-coefficient",
+      "lean_fragment": "∑ k ∈ Finset.range (m + 1),\n    (seriesCoeff a₁ b₁ a₂ b₂ (μ + α) k *\n        seriesCoeff a₁ b₁ a₂ b₂ (μ + β) (m - k) -\n      seriesCoeff a₁ b₁ a₂ b₂ μ k *\n        seriesCoeff a₁ b₁ a₂ b₂ (μ + α + β) (m - k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is $\\delta_m\\geq0$ for every real $\\mu\\geq1$, all real $\\alpha,\\beta\\geq0$, and every integer $m\\geq0$?",
+      "id": "coefficient-nonnegativity",
+      "lean_fragment": "∀ μ α β : ℝ, 1 ≤ μ → 0 ≤ α → 0 ≤ β →\n        ∀ m : ℕ, 0 ≤ twoBlockTuranCoeff a₁ b₁ a₂ b₂ μ α β m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e351b52c1c2d2a6e1cb6dd42406ac02c1276fc30",
+  "reading": {
+    "en": {
+      "contribution": "The proposition expands the Gamma-normalized hypergeometric series and takes its exact Cauchy coefficients. For the admissible shifted block (1) over seven copies of 1/2, the first-degree coefficient at μ = 1 and α = β = 1/2 is negative in the pinned formal refutation.",
+      "credit": "S. I. Kalmykov and D. B. Karp posed the coefficient assertion in Conjecture 2 of arXiv:1611.06724v1 (21 November 2016). The formal refutation is TrureTuring’s TwoBlockResult.result at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "motivation": "Kalmykov and Karp ask whether the separate elementary symmetric ratio conditions force every coefficient of the two-block generalized Turánian to be nonnegative under a common real parameter shift.",
+      "statement": "Let $p=p_1+p_2$ and $q=q_1+q_2$. For parameter blocks satisfying the hypotheses below, add the same real parameter $\\mu\\geq1$ to every entry of $\\mathbf a_2$ and $\\mathbf b_2$. Equation (3) defines\n$$\nf(\\mu;x)=\\frac{\\Gamma(\\mathbf a_2+\\mu)}{\\Gamma(\\mathbf b_2+\\mu)}\n\\,{}_pF_q(\\mathbf a_1,\\mathbf a_2+\\mu;\\mathbf b_1,\\mathbf b_2+\\mu;x).\n$$\n\nHere $\\Gamma$ of a vector denotes the product of the Gamma values of its entries, and ${}_pF_q$ is the generalized hypergeometric function. Write $(a)_n$ for the rising factorial, with $(a)_0=1$. For $t\\geq1$ and an integer $n\\geq0$, write the coefficient of $x^n$ in $f(t;x)$ as\n$$\nF_n(t)=\n\\frac{\\prod_{i=1}^{p_1}(a_{1,i})_n}{\\prod_{j=1}^{q_1}(b_{1,j})_n}\n\\frac{\\prod_{i=1}^{p_2}\\Gamma(a_{2,i}+t+n)}{\\prod_{j=1}^{q_2}\\Gamma(b_{2,j}+t+n)}\n\\frac{1}{n!}.\n$$\n\nForm the generalized Turánian from equation (2).\n$$\n\\Delta_f(\\alpha,\\beta;x)=\nf(\\mu+\\alpha;x)f(\\mu+\\beta;x)-f(\\mu;x)f(\\mu+\\alpha+\\beta;x).\n$$\n\nIts coefficient of $x^m$ is\n$$\n\\delta_m=\\sum_{k=0}^m\n\\bigl[F_k(\\mu+\\alpha)F_{m-k}(\\mu+\\beta)\n      -F_k(\\mu)F_{m-k}(\\mu+\\alpha+\\beta)\\bigr].\n$$\n\nFor every choice of blocks satisfying the hypotheses below, is $\\delta_m\\geq0$ for every real $\\mu\\geq1$, all real $\\alpha,\\beta\\geq0$, and every integer $m\\geq0$?",
+      "title": "Kalmykov–Karp Conjecture 2 on coefficients of the two-block hypergeometric Turánian"
+    },
+    "zh": {
+      "contribution": "Lean 命题按 Gamma 归一化的超几何级数展开，用柯西乘积计算精确系数。固定版本的形式化反例取移位分子为 (1)，分母为七个 1/2，在 μ = 1、α = β = 1/2 时得到负的一次项系数。",
+      "credit": "S. I. Kalmykov 和 D. B. Karp 在 arXiv:1611.06724v1（2016 年 11 月 21 日）的猜想 2 提出该系数断言。形式化否证归于 TrureTuring 在提交 319003fd4fb142c40fd66dcc33ac1295944461b1 的 TwoBlockResult.result。",
+      "motivation": "Kalmykov 和 Karp 问，两组初等对称多项式的比值分别满足链式不等式时，共同实参数移位所得的两块广义 Turánian 的每个系数是否都非负。",
+      "statement": "设 $p=p_1+p_2$、$q=q_1+q_2$。对满足下述假设的参数块，将实参数 $\\mu\\geq1$ 同时加到 $\\mathbf a_2$ 和 $\\mathbf b_2$ 的每个分量上。原文式 (3) 定义\n$$\nf(\\mu;x)=\\frac{\\Gamma(\\mathbf a_2+\\mu)}{\\Gamma(\\mathbf b_2+\\mu)}\n\\,{}_pF_q(\\mathbf a_1,\\mathbf a_2+\\mu;\\mathbf b_1,\\mathbf b_2+\\mu;x).\n$$\n\n其中向量的 $\\Gamma$ 值表示各分量的 Gamma 函数值之积，${}_pF_q$ 表示广义超几何函数。记 $(a)_n$ 为上升阶乘，约定 $(a)_0=1$。对 $t\\geq1$ 和整数 $n\\geq0$，$f(t;x)$ 中 $x^n$ 的系数为\n$$\nF_n(t)=\n\\frac{\\prod_{i=1}^{p_1}(a_{1,i})_n}{\\prod_{j=1}^{q_1}(b_{1,j})_n}\n\\frac{\\prod_{i=1}^{p_2}\\Gamma(a_{2,i}+t+n)}{\\prod_{j=1}^{q_2}\\Gamma(b_{2,j}+t+n)}\n\\frac{1}{n!}.\n$$\n\n按原文式 (2) 构造广义 Turánian。\n$$\n\\Delta_f(\\alpha,\\beta;x)=\nf(\\mu+\\alpha;x)f(\\mu+\\beta;x)-f(\\mu;x)f(\\mu+\\alpha+\\beta;x).\n$$\n\n其中 $x^m$ 的系数为\n$$\n\\delta_m=\\sum_{k=0}^m\n\\bigl[F_k(\\mu+\\alpha)F_{m-k}(\\mu+\\beta)\n      -F_k(\\mu)F_{m-k}(\\mu+\\alpha+\\beta)\\bigr].\n$$\n\n对任意满足下述假设的参数块、任意实数 $\\mu\\geq1$、任意实数 $\\alpha,\\beta\\geq0$ 和任意整数 $m\\geq0$，是否都有 $\\delta_m\\geq0$？",
+      "title": "Kalmykov–Karp 猜想 2 的两块广义超几何 Turánian 系数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-095544-246F-KalmykovKarpConjecture2TuranianCoefficients",
+  "review_scope": {
+    "boundary_cases": "Empty unshifted parameter vectors give product one and may give vacuous chains. Degree zero and zero shifts are included. The shifted numerator is nonempty.",
+    "correspondence": {
+      "conclusion": "Every coefficient δₘ is asserted nonnegative for all natural m.",
+      "correspondence": "The bilingual request, frozen manuscript and exact Target.lean agree on dimensions, ratio chain direction and endpoints, both shifted products and the final coefficient inequality.",
+      "definitions": "The Gamma-normalized hypergeometric expansion yields Fₙ by the Gamma rising-factorial identity. The coefficient of xᵐ in the equation (2) product difference is the finite Cauchy sum.",
+      "hypotheses": "Positive real entries, p₁ ≤ q₁, 1 ≤ p₂ ≤ q₂, equation (13) in each block, μ ≥ 1, and α, β ≥ 0.",
+      "reviewer": "site-review-Vqq6zcjaoOvcTxpgcAEjBKIOLGJP8xN-pjJGmiwywfo",
+      "scope": "The full coefficient clause of Conjecture 2. Its pointwise log-concavity clause and the one-block branches of Conjecture 1 have separate conclusions.",
+      "source_statement": "arXiv:1611.06724v1, §3, Conjecture 2, p. 6, coefficient clause, supported by equations (1)–(3), (13), and the standing block convention in §2."
+    },
+    "dependencies": "Lean 4.35.0 with Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679. The exact proof uses TwoBlockResult.result from TrureTuring revision 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+    "domains": "Natural dimensions and degrees, real vector entries and shifts, and the entire power series in x given the sum of numerator sizes is at most the sum of denominator sizes.",
+    "nonvacuity": "The lengths (0,0,1,7) with shifted entries 1 and seven halves satisfy both ratio chains. They give a negative coefficient of degree one at μ = 1, α = β = 1/2.",
+    "preparer": "site-publication-e351b52c1c2d2a6e1cb6dd42406ac02c1276fc30",
+    "reviewer": "site-review-Vqq6zcjaoOvcTxpgcAEjBKIOLGJP8xN-pjJGmiwywfo",
+    "source_sha256": "0449cdb681b284a33ee020c7d3302e42a034f5138ee7eba33ac900e995b37c90",
+    "target_digest": "d8b753b094f9aeb0706277d880a7abd870864f126bddecec7c5b9bdd140a5e60"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. I. Kalmykov",
+      "D. B. Karp"
+    ],
+    "locator": "arXiv:1611.06724v1, §3, Conjecture 2, coefficient clause (p. 6). See §1, equations (1)–(3) (pp. 1–2), §2, first paragraph (p. 2), and §3, equation (13) (p. 5).",
+    "path": "README.md",
+    "prior_credit": "Kalmykov and Karp posed this coefficient assertion in Conjecture 2 of arXiv:1611.06724v1. TrureTuring contributors refuted the full coefficient clause in D5.S3.Analytic.HypergeometricShiftTuran.TwoBlockResult.result at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+    "revision": "e351b52c1c2d2a6e1cb6dd42406ac02c1276fc30",
+    "sha256": "0449cdb681b284a33ee020c7d3302e42a034f5138ee7eba33ac900e995b37c90"
+  },
+  "source_digest": "0449cdb681b284a33ee020c7d3302e42a034f5138ee7eba33ac900e995b37c90",
+  "sources": {
+    "README.md": {
+      "sha256": "0449cdb681b284a33ee020c7d3302e42a034f5138ee7eba33ac900e995b37c90"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Gamma.Basic\nimport Mathlib.RingTheory.MvPolynomial.Symmetric.Defs\nimport Mathlib.RingTheory.Polynomial.Pochhammer\n\nopen scoped BigOperators\n\n/-- The Gamma product ratio, with empty parameter products equal to one. -/\nnoncomputable def KalmykovKarpTwoBlock.coeff {p q : ℕ} (a : Fin p → ℝ) (b : Fin q → ℝ) (t : ℝ) : ℝ :=\n  (∏ i, Real.Gamma (a i + t)) / ∏ j, Real.Gamma (b j + t)\n\n/-- The elementary symmetric function of the entries, retaining multiplicities. -/\nnoncomputable def KalmykovKarpTwoBlock.esymm {p : ℕ} (a : Fin p → ℝ) (k : ℕ) : ℝ :=\n  ((Finset.univ : Finset (Fin p)).val.map a).esymm k\n\n/-- Consecutive inequalities in the elementary symmetric ratio chain. -/\ndef KalmykovKarpTwoBlock.cond13 {p q : ℕ} (a : Fin p → ℝ) (b : Fin q → ℝ) : Prop :=\n  ∀ j : ℕ, j < p →\n    esymm b (q - j) / esymm a (p - j) ≤\n      esymm b (q - j - 1) / esymm a (p - j - 1)\n\n/-- The ratio of rising factorial products for the unshifted parameter block. -/\nnoncomputable def KalmykovKarpTwoBlock.pochRatio {p₁ q₁ : ℕ} (a₁ : Fin p₁ → ℝ) (b₁ : Fin q₁ → ℝ) (n : ℕ) : ℝ :=\n  (∏ i, (ascPochhammer ℝ n).eval (a₁ i)) /\n    ∏ j, (ascPochhammer ℝ n).eval (b₁ j)\n\n/-- The degree `n` Taylor coefficient in equation (3), including its factorial. -/\nnoncomputable def KalmykovKarpTwoBlock.seriesCoeff {p₁ q₁ p₂ q₂ : ℕ}\n    (a₁ : Fin p₁ → ℝ) (b₁ : Fin q₁ → ℝ)\n    (a₂ : Fin p₂ → ℝ) (b₂ : Fin q₂ → ℝ) (μ : ℝ) (n : ℕ) : ℝ :=\n  pochRatio a₁ b₁ n * coeff a₂ b₂ (μ + n) / (n.factorial : ℝ)\n\n/-- The finite Cauchy coefficient of the generalized Turanian for two blocks. -/\nnoncomputable def KalmykovKarpTwoBlock.twoBlockTuranCoeff {p₁ q₁ p₂ q₂ : ℕ}\n    (a₁ : Fin p₁ → ℝ) (b₁ : Fin q₁ → ℝ)\n    (a₂ : Fin p₂ → ℝ) (b₂ : Fin q₂ → ℝ) (μ α β : ℝ) (m : ℕ) : ℝ :=\n  ∑ k ∈ Finset.range (m + 1),\n    (seriesCoeff a₁ b₁ a₂ b₂ (μ + α) k *\n        seriesCoeff a₁ b₁ a₂ b₂ (μ + β) (m - k) -\n      seriesCoeff a₁ b₁ a₂ b₂ μ k *\n        seriesCoeff a₁ b₁ a₂ b₂ (μ + α + β) (m - k))\n\nopen KalmykovKarpTwoBlock\n\n/-- The coefficient clause of Conjecture 2, with a nonempty shifted numerator. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p₁ q₁ p₂ q₂ : ℕ)\n    (a₁ : Fin p₁ → ℝ) (b₁ : Fin q₁ → ℝ)\n    (a₂ : Fin p₂ → ℝ) (b₂ : Fin q₂ → ℝ),\n    p₁ ≤ q₁ → 1 ≤ p₂ → p₂ ≤ q₂ →\n      (∀ i, 0 < a₁ i) → (∀ j, 0 < b₁ j) →\n      (∀ i, 0 < a₂ i) → (∀ j, 0 < b₂ j) →\n      cond13 a₁ b₁ → cond13 a₂ b₂ →\n      ∀ μ α β : ℝ, 1 ≤ μ → 0 ≤ α → 0 ≤ β →\n        ∀ m : ℕ, 0 ≤ twoBlockTuranCoeff a₁ b₁ a₂ b₂ μ α β m\n",
+    "state": "preparing",
+    "target_digest": "d8b753b094f9aeb0706277d880a7abd870864f126bddecec7c5b9bdd140a5e60"
+  },
+  "target_id": "proposition"
+}

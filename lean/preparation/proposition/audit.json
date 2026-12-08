@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The unshifted numerator and denominator can both have length zero. The shifted numerator has length at least one.",
+      "clause": "two-block-domain",
+      "conclusion": "Both size bounds imply p₁ + p₂ ≤ q₁ + q₂.",
+      "definitions": "A vector of length p is a function Fin p → ℝ. Block 1 is unshifted and block 2 is shifted.",
+      "dependencies": "Finite indexed vectors and real numbers.",
+      "hypotheses": "p₁ ≤ q₁, 1 ≤ p₂ ≤ q₂, and every entry of all four vectors is strictly positive.",
+      "nonvacuity": "The paper’s dimension bounds admit (p₁,q₁,p₂,q₂) = (0,0,1,7).",
+      "quantifiers": "Every natural size and every real vector in each block, subject to the displayed dimension and entry bounds.",
+      "scope_and_credit": "arXiv:1611.06724v1 §1 pointwise convention, §2 first paragraph and §3 Conjecture 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At p = 0 there is a single term and no comparison. At p = 1 only the endpoint comparison is required.",
+      "clause": "condition-thirteen",
+      "conclusion": "The ratios increase from e_q(b)/e_p(a) to e_{q−p}(b), the latter divided by e₀(a) = 1.",
+      "definitions": "The multiset of indexed entries gives eₖ with multiplicity, including e₀ = 1.",
+      "dependencies": "Multiset.esymm, Finset.univ and natural-number indices.",
+      "hypotheses": "Under p ≤ q and j < p, all indicated degrees lie between zero and their respective dimensions. Entry positivity gives positive divisors.",
+      "nonvacuity": "For a₂ = (1) and seven entries b₂ = 1/2, the comparison is 2⁻⁷ ≤ 7·2⁻⁶.",
+      "quantifiers": "For each of the two blocks, the consecutive comparison holds at every natural index j < p.",
+      "scope_and_credit": "arXiv:1611.06724v1 §3, p. 5, equation (13) and preceding symmetric polynomial convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the Pochhammer factors and factorial are one. Empty products are one.",
+      "clause": "series-coefficient",
+      "conclusion": "The coefficient is the ordinary Taylor coefficient of xⁿ in equation (3).",
+      "definitions": "The unshifted Pochhammer ratio multiplies the shifted Gamma product ratio at t+n, with division by n!. The Gamma quotient in (3) cancels the initial Gamma factors of the shifted rising factorials in (1).",
+      "dependencies": "Real.Gamma, ascPochhammer, finite products and Nat.factorial.",
+      "hypotheses": "All denominator arguments and rising factorial factors are positive on this domain.",
+      "nonvacuity": "With empty unshifted blocks, Fₙ(t) is the shifted Gamma ratio at t+n divided by n!.",
+      "quantifiers": "For every real base t ≥ 1 and degree n ≥ 0.",
+      "scope_and_credit": "arXiv:1611.06724v1 §1, equations (1) and (3).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant term uses k = 0 only. When one shift vanishes the product difference cancels coefficientwise by commutativity.",
+      "clause": "turanian-coefficient",
+      "conclusion": "The coefficient keeps the sign ordering of equation (2) and both factorials through the definition of Fₙ.",
+      "definitions": "The Cauchy product computes the coefficient of the product difference f(μ+α;x)f(μ+β;x) − f(μ;x)f(μ+α+β;x).",
+      "dependencies": "Finset.range and Finset.sum over real coefficient products.",
+      "hypotheses": "The natural subtraction m−k is exact on the finite summation range.",
+      "nonvacuity": "Degree one contains the two terms k = 0 and k = 1, both present in the certified counterexample.",
+      "quantifiers": "For each degree m, sum over all integers 0 ≤ k ≤ m.",
+      "scope_and_credit": "arXiv:1611.06724v1 §1, equation (2), applied to the function in equation (3).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The base μ = 1 and shifts equal to zero are included. The conjecture’s coefficient clause quantifies over degrees.",
+      "clause": "coefficient-nonnegativity",
+      "conclusion": "Every ordinary coefficient is asserted nonnegative, including the constant term.",
+      "definitions": "The asserted proposition compares zero to the Cauchy coefficient.",
+      "dependencies": "The frozen closed Prop is definitionally equal to TwoBlockResult.claim, and the independently compiled upstream result proves its negation.",
+      "hypotheses": "Both blockwise ratio chains are imposed. Section 1 defines the Turánian for nonnegative real shifts.",
+      "nonvacuity": "At μ = 1, α = β = 1/2 and m = 1 the verified shifted block with one 1 and seven halves has a negative coefficient.",
+      "quantifiers": "Universal over all admissible blocks, real μ ≥ 1, real α, β ≥ 0, and all natural degrees m.",
+      "scope_and_credit": "S. I. Kalmykov and D. B. Karp, arXiv:1611.06724v1, §3, Conjecture 2, p. 6, coefficient clause. The formal refutation is credited to TrureTuring at the pinned revision.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "280b8d6e96701a95572bb9f39124e73041fbe374d764b03500635fdc4075e0f3",
+  "repository": "lean4human/L4H-20261208-095544-246F-KalmykovKarpConjecture2TuranianCoefficients",
+  "reviewer_operation": "site-review-Vqq6zcjaoOvcTxpgcAEjBKIOLGJP8xN-pjJGmiwywfo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Equation (1) supplies the rising factorials and n!, equation (3) supplies the shifted Gamma factors, and equation (2) supplies the order of the two products. The §2 standing convention allows empty unshifted blocks and requires p₂ ≥ 1. Equation (13) is applied separately to the two positive blocks through the e₀ endpoint. The paper’s surrounding definitions place the shifts α and β in the nonnegative reals. The Conjecture 2 clause requires every coefficient at base μ ≥ 1. The finite Cauchy sum is exact on that domain. The distinct pointwise log-concavity assertion is a separate clause.",
+  "source_digest": "0449cdb681b284a33ee020c7d3302e42a034f5138ee7eba33ac900e995b37c90",
+  "target_id": "proposition"
+}
