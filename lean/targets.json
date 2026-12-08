@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-095544-246F-KalmykovKarpConjecture2TuranianCoefficients",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $p=p_1+p_2$ and $q=q_1+q_2$. For parameter blocks satisfying the hypotheses below, add the same real parameter $\\mu\\geq1$ to every entry of $\\mathbf a_2$ and $\\mathbf b_2$. Equation (3) defines\n$$\nf(\\mu;x)=\\frac{\\Gamma(\\mathbf a_2+\\mu)}{\\Gamma(\\mathbf b_2+\\mu)}\n\\,{}_pF_q(\\mathbf a_1,\\mathbf a_2+\\mu;\\mathbf b_1,\\mathbf b_2+\\mu;x).\n$$\n\nHere $\\Gamma$ of a vector denotes the product of the Gamma values of its entries, and ${}_pF_q$ is the generalized hypergeometric function. Write $(a)_n$ for the rising factorial, with $(a)_0=1$. For $t\\geq1$ and an integer $n\\geq0$, write the coefficient of $x^n$ in $f(t;x)$ as\n$$\nF_n(t)=\n\\frac{\\prod_{i=1}^{p_1}(a_{1,i})_n}{\\prod_{j=1}^{q_1}(b_{1,j})_n}\n\\frac{\\prod_{i=1}^{p_2}\\Gamma(a_{2,i}+t+n)}{\\prod_{j=1}^{q_2}\\Gamma(b_{2,j}+t+n)}\n\\frac{1}{n!}.\n$$\n\nForm the generalized Turánian from equation (2).\n$$\n\\Delta_f(\\alpha,\\beta;x)=\nf(\\mu+\\alpha;x)f(\\mu+\\beta;x)-f(\\mu;x)f(\\mu+\\alpha+\\beta;x).\n$$\n\nIts coefficient of $x^m$ is\n$$\n\\delta_m=\\sum_{k=0}^m\n\\bigl[F_k(\\mu+\\alpha)F_{m-k}(\\mu+\\beta)\n      -F_k(\\mu)F_{m-k}(\\mu+\\alpha+\\beta)\\bigr].\n$$\n\nFor every choice of blocks satisfying the hypotheses below, is $\\delta_m\\geq0$ for every real $\\mu\\geq1$, all real $\\alpha,\\beta\\geq0$, and every integer $m\\geq0$?",
+          "title": "Kalmykov–Karp Conjecture 2 on coefficients of the two-block hypergeometric Turánian",
+          "value": "The coefficient clause asks whether the two elementary symmetric chains suffice to ensure nonnegativity of every Taylor coefficient of the generalized Turánian under a common shift."
+        },
+        "zh": {
+          "statement": "设 $p=p_1+p_2$、$q=q_1+q_2$。对满足下述假设的参数块，将实参数 $\\mu\\geq1$ 同时加到 $\\mathbf a_2$ 和 $\\mathbf b_2$ 的每个分量上。原文式 (3) 定义\n$$\nf(\\mu;x)=\\frac{\\Gamma(\\mathbf a_2+\\mu)}{\\Gamma(\\mathbf b_2+\\mu)}\n\\,{}_pF_q(\\mathbf a_1,\\mathbf a_2+\\mu;\\mathbf b_1,\\mathbf b_2+\\mu;x).\n$$\n\n其中向量的 $\\Gamma$ 值表示各分量的 Gamma 函数值之积，${}_pF_q$ 表示广义超几何函数。记 $(a)_n$ 为上升阶乘，约定 $(a)_0=1$。对 $t\\geq1$ 和整数 $n\\geq0$，$f(t;x)$ 中 $x^n$ 的系数为\n$$\nF_n(t)=\n\\frac{\\prod_{i=1}^{p_1}(a_{1,i})_n}{\\prod_{j=1}^{q_1}(b_{1,j})_n}\n\\frac{\\prod_{i=1}^{p_2}\\Gamma(a_{2,i}+t+n)}{\\prod_{j=1}^{q_2}\\Gamma(b_{2,j}+t+n)}\n\\frac{1}{n!}.\n$$\n\n按原文式 (2) 构造广义 Turánian。\n$$\n\\Delta_f(\\alpha,\\beta;x)=\nf(\\mu+\\alpha;x)f(\\mu+\\beta;x)-f(\\mu;x)f(\\mu+\\alpha+\\beta;x).\n$$\n\n其中 $x^m$ 的系数为\n$$\n\\delta_m=\\sum_{k=0}^m\n\\bigl[F_k(\\mu+\\alpha)F_{m-k}(\\mu+\\beta)\n      -F_k(\\mu)F_{m-k}(\\mu+\\alpha+\\beta)\\bigr].\n$$\n\n对任意满足下述假设的参数块、任意实数 $\\mu\\geq1$、任意实数 $\\alpha,\\beta\\geq0$ 和任意整数 $m\\geq0$，是否都有 $\\delta_m\\geq0$？",
+          "title": "Kalmykov–Karp 猜想 2 的两块广义超几何 Turánian 系数",
+          "value": "该子问检验两条初等对称和链是否足以保证共同移位所得的广义 Turánian 的每一个泰勒系数非负。"
+        }
+      },
+      "source": {
+        "authors": [
+          "S. I. Kalmykov",
+          "D. B. Karp"
+        ],
+        "locator": "arXiv:1611.06724v1, §3, Conjecture 2, coefficient clause (p. 6). See §1, equations (1)–(3) (pp. 1–2), §2, first paragraph (p. 2), and §3, equation (13) (p. 5).",
+        "path": "README.md",
+        "prior_credit": "Kalmykov and Karp posed this coefficient assertion in Conjecture 2 of arXiv:1611.06724v1. TrureTuring contributors refuted the full coefficient clause in D5.S3.Analytic.HypergeometricShiftTuran.TwoBlockResult.result at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+        "revision": "e351b52c1c2d2a6e1cb6dd42406ac02c1276fc30",
+        "sha256": "0449cdb681b284a33ee020c7d3302e42a034f5138ee7eba33ac900e995b37c90"
+      },
+      "state": "preparing",
+      "target_digest": "d8b753b094f9aeb0706277d880a7abd870864f126bddecec7c5b9bdd140a5e60"
+    }
+  }
 }
