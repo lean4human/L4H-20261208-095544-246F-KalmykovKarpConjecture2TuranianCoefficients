@@ -24,6 +24,30 @@
           "value": "该子问检验两条初等对称和链是否足以保证共同移位所得的广义 Turánian 的每一个泰勒系数非负。"
         }
       },
+      "review": {
+        "boundary_cases": "Empty unshifted parameter vectors give product one and may give vacuous chains. Degree zero and zero shifts are included. The shifted numerator is nonempty.",
+        "correspondence": {
+          "conclusion": "Every coefficient δₘ is asserted nonnegative for all natural m.",
+          "correspondence": "The bilingual request, frozen manuscript and exact Target.lean agree on dimensions, ratio chain direction and endpoints, both shifted products and the final coefficient inequality.",
+          "definitions": "The Gamma-normalized hypergeometric expansion yields Fₙ by the Gamma rising-factorial identity. The coefficient of xᵐ in the equation (2) product difference is the finite Cauchy sum.",
+          "hypotheses": "Positive real entries, p₁ ≤ q₁, 1 ≤ p₂ ≤ q₂, equation (13) in each block, μ ≥ 1, and α, β ≥ 0.",
+          "reviewer": "site-review-Vqq6zcjaoOvcTxpgcAEjBKIOLGJP8xN-pjJGmiwywfo",
+          "scope": "The full coefficient clause of Conjecture 2. Its pointwise log-concavity clause and the one-block branches of Conjecture 1 have separate conclusions.",
+          "source_statement": "arXiv:1611.06724v1, §3, Conjecture 2, p. 6, coefficient clause, supported by equations (1)–(3), (13), and the standing block convention in §2."
+        },
+        "dependencies": "Lean 4.35.0 with Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679. The exact proof uses TwoBlockResult.result from TrureTuring revision 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+        "domains": "Natural dimensions and degrees, real vector entries and shifts, and the entire power series in x given the sum of numerator sizes is at most the sum of denominator sizes.",
+        "evidence": {
+          "audit_sha256": "60e7686619a29ca838a81ee117cf589c90362b0b722bf3ebef6b87b4f784ec2e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "280b8d6e96701a95572bb9f39124e73041fbe374d764b03500635fdc4075e0f3"
+        },
+        "nonvacuity": "The lengths (0,0,1,7) with shifted entries 1 and seven halves satisfy both ratio chains. They give a negative coefficient of degree one at μ = 1, α = β = 1/2.",
+        "preparer": "site-publication-e351b52c1c2d2a6e1cb6dd42406ac02c1276fc30",
+        "reviewer": "site-review-Vqq6zcjaoOvcTxpgcAEjBKIOLGJP8xN-pjJGmiwywfo",
+        "source_sha256": "0449cdb681b284a33ee020c7d3302e42a034f5138ee7eba33ac900e995b37c90",
+        "target_digest": "d8b753b094f9aeb0706277d880a7abd870864f126bddecec7c5b9bdd140a5e60"
+      },
       "source": {
         "authors": [
           "S. I. Kalmykov",
@@ -35,7 +59,7 @@
         "revision": "e351b52c1c2d2a6e1cb6dd42406ac02c1276fc30",
         "sha256": "0449cdb681b284a33ee020c7d3302e42a034f5138ee7eba33ac900e995b37c90"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d8b753b094f9aeb0706277d880a7abd870864f126bddecec7c5b9bdd140a5e60"
     }
   }
